@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANA Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    :root {
+      --deep-purple: #392696;
+      --main-purple: #8e7cff;
+      --soft-purple: #f4efff;
+      --white: #ffffff;
+      --text: #2a1e3b;
+      --muted: #746982;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(142, 124, 255, 0.35), transparent 28%),
+        radial-gradient(circle at 85% 18%, rgba(185, 148, 255, 0.3), transparent 26%),
+        linear-gradient(160deg, #ffffff 0%, #f9f5ff 42%, #ece5ff 100%);
+      overflow-x: hidden;
+    }
+
+    .background-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(8px);
+      opacity: 0.45;
+      animation: float 9s ease-in-out infinite;
+    }
+
+    .orb.one {
+      width: 180px;
+      height: 180px;
+      background: #d8ccff;
+      top: 8%;
+      left: -40px;
+    }
+
+    .orb.two {
+      width: 220px;
+      height: 220px;
+      background: #c7b8ff;
+      bottom: 3%;
+      right: -70px;
+      animation-delay: 1.4s;
+    }
+
+    .orb.three {
+      width: 120px;
+      height: 120px;
+      background: #ffffff;
+      top: 52%;
+      left: 75%;
+      animation-delay: 2.3s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-22px) scale(1.04); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(94%, 520px);
+      margin: 0 auto;
+      padding: 42px 0 30px;
+    }
+
+    .hero {
+      text-align: center;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .logo-wrap {
+      width: 142px;
+      height: 142px;
+      margin: 0 auto 18px;
+      border-radius: 40px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(142, 124, 255, 0.22);
+      box-shadow: 0 22px 55px rgba(57, 38, 150, 0.16);
+      animation: pulseGlow 3.2s ease-in-out infinite;
+    }
+
+    .logo-wrap img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      border-radius: 28px;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 22px 55px rgba(57, 38, 150, 0.16); }
+      50% { box-shadow: 0 26px 70px rgba(142, 124, 255, 0.34); }
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      color: var(--deep-purple);
+      letter-spacing: 0.04em;
+      font-weight: 800;
+    }
+
+    .tagline {
+      margin: 8px auto 24px;
+      max-width: 360px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .buttons {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .link-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 17px 18px;
+      border: 1px solid rgba(142, 124, 255, 0.18);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 12px 35px rgba(57, 38, 150, 0.09);
+      backdrop-filter: blur(14px);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      animation: fadeUp 0.75s ease both;
+    }
+
+    .link-card:nth-child(1) { animation-delay: 0.08s; }
+    .link-card:nth-child(2) { animation-delay: 0.16s; }
+    .link-card:nth-child(3) { animation-delay: 0.24s; }
+    .link-card:nth-child(4) { animation-delay: 0.32s; }
+    .link-card:nth-child(5) { animation-delay: 0.40s; }
+
+    .link-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(142, 124, 255, 0.14), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.55s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 18px 48px rgba(57, 38, 150, 0.16);
+      border-color: rgba(142, 124, 255, 0.38);
+    }
+
+    .link-card:hover::before {
+      transform: translateX(100%);
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f0eaff, #ffffff);
+      color: var(--deep-purple);
+      font-size: 1.25rem;
+      flex: 0 0 auto;
+    }
+
+    .text strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--deep-purple);
+    }
+
+    .text span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .arrow {
+      position: relative;
+      z-index: 1;
+      color: var(--main-purple);
+      font-weight: 800;
+      transition: transform 0.25s ease;
+    }
+
+    .link-card:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .panel {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(142, 124, 255, 0.2);
+      box-shadow: 0 14px 40px rgba(57, 38, 150, 0.1);
+      animation: openPanel 0.42s ease both;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h2 {
+      color: var(--deep-purple);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .panel p,
+    .panel li {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.93rem;
+    }
+
+    .panel ul {
+      padding-left: 18px;
+      margin-top: 10px;
+    }
+
+    .close-btn {
+      margin-top: 16px;
+      border: 0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: var(--soft-purple);
+      color: var(--deep-purple);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes openPanel {
+      from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 26px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 420px) {
+      .page { padding-top: 30px; }
+      .logo-wrap { width: 124px; height: 124px; border-radius: 34px; }
+      .logo-wrap img { width: 98px; height: 98px; }
+      h1 { font-size: 2rem; }
+      .link-card { padding: 15px; border-radius: 20px; }
+      .icon { width: 42px; height: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-glow">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="logo-wrap">
+        <!-- Put your uploaded logo in the same folder and name it: ana-logo.png -->
+        <img src="ana-logo.png" alt="ANA Journey logo" />
+      </div>
+      <h1>ANA</h1>
+      <p class="tagline">An AI-powered self-reflection journey inspired by Internal Family Systems.</p>
+    </section>
+
+    <section class="buttons">
+      <a class="link-card" href="about.html">
+        <div class="left">
+          <div class="icon">✦</div>
+          <div class="text">
+            <strong>About Us</strong>
+            <span>Meet the ANA team and our vision</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card" href="ifs.html">
+        <div class="left">
+          <div class="icon"><i class="fa-regular fa-heart"></i></div>
+          <div class="text">
+            <strong>What is IFS?</strong>
+            <span>Explore the world of inner characters</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://drive.google.com/file/d/1MA1rgXXbstd8Oh9Ie4lPce8joUQodVoL/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+        <div class="left">
+          <div class="icon">▶</div>
+          <div class="text">
+            <strong>Watch Demo</strong>
+            <span>See ANA in action</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://www.instagram.com/anajourney26?igsh=MW85cDJyeGg1MDFoaw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">
+        <div class="left">
+          <div class="icon">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+          <div class="text">
+            <strong>Instagram</strong>
+            <span>Follow our visual journey</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://eg.linkedin.com/in/ana-journey-341b53407" target="_blank" rel="noopener noreferrer">
+        <div class="left">
+          <div class="icon">in</div>
+          <div class="text">
+            <strong>LinkedIn</strong>
+            <span>Connect with ANA Journey</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-card" href="mailto:anajourney26@hotmail.com?subject=Hello%20ANA%20Journey">
+        <div class="left">
+          <div class="icon">✉</div>
+          <div class="text">
+            <strong>Email Us</strong>
+            <span>anajourney26@hotmail.com</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </section>
+
+    
+
+    <footer>
+      Team Members:<br />
+      Mariam Elbishbeashy • Aya Hisham • Laura Lucas • Mohamed Ihab<br /><br />
+      © 2026 ANA Journey<br />Reflect. Heal. Grow.
+    </footer>
+  </main>
+
+  <script>
+    function togglePanel(id) {
+      const selected = document.getElementById(id);
+      const panels = document.querySelectorAll('.panel');
+
+      panels.forEach(panel => {
+        if (panel.id !== id) panel.classList.remove('active');
+      });
+
+      selected.classList.toggle('active');
+
+      if (selected.classList.contains('active')) {
+        setTimeout(() => selected.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+      }
+    }
+  </script>
+</body>
+</html>
