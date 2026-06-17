@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team ANA LinkedIn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif}
+    :root{
+      --deep-purple:#392696;--main-purple:#8e7cff;--soft-purple:#f4efff;--text:#2a1e3b;--muted:#746982;
+      --card:rgba(255,255,255,.82);--border:rgba(142,124,255,.18);--shadow:rgba(57,38,150,.10);
+      --hero1:#ffffff;--hero2:#f9f5ff;--hero3:#ece5ff;
+    }
+    body.dark{
+      --deep-purple:#d8ccff;--main-purple:#a799ff;--soft-purple:#241d3d;--text:#f4efff;--muted:#cfc4df;
+      --card:rgba(31,26,49,.84);--border:rgba(167,153,255,.25);--shadow:rgba(0,0,0,.28);
+      --hero1:#120f1e;--hero2:#1c1730;--hero3:#2c2250;
+    }
+    body{
+      min-height:100vh;color:var(--text);
+      background:radial-gradient(circle at 20% 10%, rgba(142,124,255,.35), transparent 28%),
+      radial-gradient(circle at 85% 18%, rgba(185,148,255,.3), transparent 26%),
+      linear-gradient(160deg,var(--hero1) 0%,var(--hero2) 42%,var(--hero3) 100%);
+      overflow-x:hidden;padding:30px 18px;transition:background .3s ease,color .3s ease;
+    }
+    .background-glow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .orb{position:absolute;border-radius:999px;filter:blur(8px);opacity:.42;animation:float 9s ease-in-out infinite}
+    .orb.one{width:180px;height:180px;background:#d8ccff;top:8%;left:-40px}
+    .orb.two{width:230px;height:230px;background:#c7b8ff;bottom:0;right:-80px;animation-delay:1.4s}
+    .orb.three{width:130px;height:130px;background:#fff;top:52%;left:76%;animation-delay:2.3s}
+    @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-22px) scale(1.04)}}
+    .page{position:relative;z-index:1;width:min(94%,620px);margin:auto}
+    .top-actions{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-bottom:22px;position:relative;z-index:5}
+    .toggle-btn,.back{
+      border:1px solid var(--border);background:var(--card);color:var(--deep-purple);border-radius:999px;
+      padding:11px 15px;font-weight:800;text-decoration:none;box-shadow:0 12px 32px var(--shadow);
+      cursor:pointer;transition:.25s
+    }
+    .toggle-btn:hover,.back:hover{transform:translateY(-2px)}
+    .back{display:inline-flex;gap:8px;align-items:center;margin-right:auto}
+    .hero{text-align:center;margin-bottom:28px;animation:fadeUp .8s ease both}
+    .logo-wrap{
+      width:118px;height:118px;margin:0 auto 16px;border-radius:34px;display:grid;place-items:center;
+      background:var(--card);border:1px solid var(--border);box-shadow:0 22px 55px var(--shadow)
+    }
+    .logo-wrap img{width:92px;height:92px;object-fit:contain;border-radius:24px}
+    h1{font-size:clamp(2rem,6vw,2.8rem);color:var(--deep-purple);font-weight:900;margin-bottom:10px}
+    .tagline{max-width:560px;margin:auto;color:var(--muted);line-height:1.8;font-size:1rem}
+    .buttons{display:grid;gap:14px;margin-top:22px}
+    .link-card{
+      position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:18px;border:1px solid var(--border);border-radius:24px;background:var(--card);color:var(--text);
+      text-decoration:none;box-shadow:0 18px 40px var(--shadow);backdrop-filter:blur(12px);transition:.28s;
+      animation:fadeUp .75s ease both
+    }
+    .link-card:hover{transform:translateY(-5px);box-shadow:0 24px 55px var(--shadow)}
+    .left{display:flex;align-items:center;gap:14px}
+    .avatar{
+      width:50px;height:50px;border-radius:17px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--main-purple),#b994ff);color:white;font-weight:900;font-size:1rem;
+      flex:0 0 auto;box-shadow:0 12px 25px rgba(142,124,255,.25)
+    }
+    .text strong{display:block;color:var(--deep-purple);font-size:1rem}
+    .text span{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
+    .linkedin{color:var(--main-purple);font-size:1.4rem}
+    footer{text-align:center;color:var(--muted);font-size:.86rem;line-height:1.8;margin-top:26px}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:520px){body{padding:22px 14px}.top-actions{flex-wrap:wrap}.link-card{padding:15px}.avatar{width:44px;height:44px}}
+  </style>
+</head>
+<body>
+  <div class="background-glow"><div class="orb one"></div><div class="orb two"></div><div class="orb three"></div></div>
+  <main class="page">
+    <div class="top-actions">
+      <a class="back" href="index.html" data-i18n="back">← Back Home</a>
+      <button class="toggle-btn" id="langToggle">العربية</button>
+      <button class="toggle-btn" id="themeToggle">🌙 Dark</button>
+    </div>
+
+    <section class="hero">
+      <div class="logo-wrap"><img src="ana-logo.png" alt="ANA Journey logo" /></div>
+      <h1 data-i18n="title">Team LinkedIn</h1>
+      <p class="tagline" data-i18n="tagline">Connect with the ANA team members through their personal LinkedIn profiles.</p>
+    </section>
+
+    <section class="buttons">
+      <a class="link-card" href="https://www.linkedin.com/in/mariam-elbishbeashy-8161582b7/" target="_blank" rel="noopener noreferrer">
+        <div class="left"><div class="avatar">M</div><div class="text"><strong>Mariam Elbishbeashy</strong><span data-i18n="role">Founder & AI Engineer</span></div></div><i class="fa-brands fa-linkedin linkedin"></i>
+      </a>
+      <a class="link-card" href="https://www.linkedin.com/in/aya-aya-hisham-maawad-hussien-2633722ba/" target="_blank" rel="noopener noreferrer">
+        <div class="left"><div class="avatar">A</div><div class="text"><strong>Aya Hisham</strong><span data-i18n="role">Founder & AI Engineer</span></div></div><i class="fa-brands fa-linkedin linkedin"></i>
+      </a>
+      <a class="link-card" href="https://www.linkedin.com/in/laura-lucas-aa2445267/" target="_blank" rel="noopener noreferrer">
+        <div class="left"><div class="avatar">L</div><div class="text"><strong>Laura Lucas</strong><span data-i18n="role">Founder & AI Engineer</span></div></div><i class="fa-brands fa-linkedin linkedin"></i>
+      </a>
+      <a class="link-card" href="https://www.linkedin.com/in/mohamed-elrawy-b08117370/" target="_blank" rel="noopener noreferrer">
+        <div class="left"><div class="avatar">M</div><div class="text"><strong>Mohamed Elrawy</strong><span data-i18n="roleMale">Founder & AI Engineer</span></div></div><i class="fa-brands fa-linkedin linkedin"></i>
+      </a>
+    </section>
+
+    <footer data-i18n="footer">© 2026 ANA Journey<br>Reflect. Heal. Grow.</footer>
+  </main>
+
+  <script>
+    const pageText = {
+      en:{
+        back:"← Back Home",
+        title:"Team LinkedIn",
+        tagline:"Connect with the ANA team members through their personal LinkedIn profiles.",
+        role:"Founder & AI Engineer",
+        roleMale:"Founder & AI Engineer",
+        footer:"© 2026 ANA Journey<br>Reflect. Heal. Grow."
+      },
+      ar:{
+        back:"← العودة للرئيسية",
+        title:"روابط الفريق على LinkedIn",
+        tagline:"تواصل مع أعضاء فريق ANA من خلال حساباتهم الشخصية على LinkedIn.",
+        role:"مؤسِّسة ومهندسة ذكاء اصطناعي",
+        roleMale:"مؤسس ومهندس ذكاء اصطناعي",
+        footer:"© 2026 ANA Journey<br>تأمل. تعافى. انمو."
+      }
+    };
+
+    function applyLang(lang){
+      document.documentElement.lang = lang;
+      document.documentElement.dir = 'ltr';
+      localStorage.setItem('ana-lang', lang);
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const key = el.dataset.i18n;
+        if(pageText[lang] && pageText[lang][key]) el.innerHTML = pageText[lang][key];
+      });
+      const btn = document.getElementById('langToggle');
+      if(btn) btn.textContent = lang === 'ar' ? 'English' : 'العربية';
+    }
+
+    function applyTheme(theme){
+      document.body.classList.toggle('dark', theme === 'dark');
+      localStorage.setItem('ana-theme', theme);
+      const btn = document.getElementById('themeToggle');
+      if(btn) btn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+
+    document.addEventListener('DOMContentLoaded',()=>{
+      applyLang(localStorage.getItem('ana-lang') || 'en');
+      applyTheme(localStorage.getItem('ana-theme') || 'light');
+      document.getElementById('langToggle')?.addEventListener('click',()=>applyLang((localStorage.getItem('ana-lang')||'en')==='en'?'ar':'en'));
+      document.getElementById('themeToggle')?.addEventListener('click',()=>applyTheme((localStorage.getItem('ana-theme')||'light')==='light'?'dark':'light'));
+    });
+  </script>
+</body>
+</html>
